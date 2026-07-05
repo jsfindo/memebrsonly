@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="feed-header">
+    <h1>Welcome to the Secret Board</h1>
+    <p>Only verified members can see who wrote these secrets!</p>
+</section>
+
+<section class="messages-list">
+    <% if (messages && messages.length > 0) { %>
+        <% messages.forEach(message => { %>
+            <div class="message-card">
+                <h3><%= message.title %></h3>
+                <p class="message-text">"<%= message.text %>"</p>
+                
+                <div class="message-meta">
+                    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.is_member) { %>
+                        <span class="author">By: <strong><%= message.username %></strong></span>
+                        <span class="date">Posted: <%= new Date(message.timestamp).toLocaleString() %></span>
+                    <% } else { %>
+                        <span class="anonymous">🤫 Author hidden. <a href="/join">Join the club</a> to reveal.</span>
+                    <% } %>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p class="no-messages">No messages yet. Be the first to post something secret!</p>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>

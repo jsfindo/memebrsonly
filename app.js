@@ -1,5 +1,5 @@
 const express = require('express');
-const { membersPool, messagesPool } = require('./db');
+const { membersPool, messagesPool } = require('./config/db');
 
 const app = express();
 app.set('view engine', 'ejs');
