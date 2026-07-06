@@ -6,15 +6,15 @@
 </section>
 
 <section class="messages-list">
-    <% if (messages && messages.length > 0) { %>
+    <% if (typeof messages !== 'undefined' && messages && messages.length > 0) { %>
         <% messages.forEach(message => { %>
-            <div class="message-card">
+            <div class="message-card" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
                 <h3><%= message.title %></h3>
                 <p class="message-text">"<%= message.text %>"</p>
                 
-                <div class="message-meta">
-                    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.is_member) { %>
-                        <span class="author">By: <strong><%= message.username %></strong></span>
+                <div class="message-meta" style="margin-top: 10px; font-size: 0.9em; color: #555;">
+                    <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.membership_status === true) { %>
+                        <span class="author">By: <strong><%= message.username %></strong></span> | 
                         <span class="date">Posted: <%= new Date(message.timestamp).toLocaleString() %></span>
                     <% } else { %>
                         <span class="anonymous">🤫 Author hidden. <a href="/join">Join the club</a> to reveal.</span>
